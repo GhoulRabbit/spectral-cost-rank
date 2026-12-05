@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\spectrum}{\sigma}
+\newcommand{\T}{\mathsf T}\newcommand{\one}{\mathbf 1}
+\hypersetup{pdftitle={Finite spectral representations of quantum transport costs},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite spectral representations of quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} Let $0<p<q$. The order-$p$ cost of a self-adjoint observable is a finite sum of order-$q$ costs if and only if its spectrum is finite. The comparison observables may be unbounded and need not commute. We prove the necessity by testing the operator on products of approximate spectral vectors. The resulting scalar distributions concentrate around points which would embed the snowflaked spectrum into a finite-dimensional coordinate space. For bounded observables, finite sums are always norm dense at the given cost, but every fixed bound on the number of summands leaves a positive error for infinite spectrum. For $q=2$ an $n$-point spectrum requires exactly $n-1$ summands, and the eigenvalues of a finite distance matrix give quantitative norm obstructions. A positive integral representation remains valid for arbitrary self-adjoint observables, including position.
+
+\smallskip\noindent\textit{Keywords.} Quantum optimal transport, self-adjoint observables, snowflake embeddings, spectral measures, Euclidean distance matrices.
+
+\section{A distinction between finite sums and integrals}
+The position observable on $L^2(\R)$ acts by multiplication by the independent variable. On two copies of the line its order-$p$ cost acts by multiplication by $|x-y|^p$. On a finite grid the same cost can be produced by a finite family of observables at any larger exponent. Can one family still do this on the whole line? Allowing unrelated observables makes the question less evidently classical. A comparison observable need not even have position eigenfunctions, and position itself has none in $L^2(\R)$.
+
+Bunth, Pitrik, Titkos and Virosztek introduced the exponent comparison for cones of quantum transport costs \cite[Conjecture~9]{bptv}. The finite-spectrum inclusion has affirmative proofs \cite{anon,omega}. The accompanying open questions in \cite{anon} ask for the smallest number of observables and for an extension to unbounded observables such as position. We treat the finite-sum aspect of the latter question and determine the exact count at target exponent two. The sign of the centred transport cost is a separate question.
+
+Let $H$ be a nonzero complex Hilbert space, $\overline H$ its conjugate, and $A$ self-adjoint on $H$. On $H\otimes\overline H$, let $G_r(A)$ be the nonnegative operator given by the joint functional calculus
+\[
+     G_r(A)=\int_{\R^2}|x-y|^r\,d(E_A\otimes E_{\overline A})(x,y),\qquad r>0.
+\]
+Here $E_A$ is the spectral measure of $A$ and $\overline A\,\overline u=\overline{Au}$. We use the same notation for the extended quadratic form $\xi\mapsto\|G_r(A)^{1/2}\xi\|^2$, allowing the value $+\infty$. Equality of costs for unbounded observables means equality of these forms, including their domains.
+
+\begin{theorem}\label{thm:main}
+Fix $0<p<q<\infty$. There exist finitely many self-adjoint $B_1,\ldots,B_K$ on $H$ with
+\begin{equation}\label{eq:sum}
+                 G_p(A)=\sum_{k=1}^K G_q(B_k)
+\end{equation}
+if and only if $\spectrum(A)$ is finite. For a finite spectrum the minimum $K$ is precisely the minimum number of real coordinates in a representation
+\begin{equation}\label{eq:points}
+       |\lambda-\mu|^p=\sum_{k=1}^K|v_k(\lambda)-v_k(\mu)|^q
+       \qquad(\lambda,\mu\in\spectrum(A)).
+\end{equation}
+The minimum is attained with bounded functions of $A$. For an $n$-point spectrum it is at most $\binom n2$, and equals $n-1$ when $q=2$. We allow the empty sum for a scalar observable.
+\end{theorem}
+
+\begin{theorem}\label{thm:approx}
+For bounded $A$, $G_p(A)$ is an operator-norm limit of finite sums of order-$q$ costs of bounded functions of $A$. If $\spectrum(A)$ is infinite, then for each fixed $K$ its distance to the sums of at most $K$ such costs is strictly positive, even when arbitrary bounded comparison observables are allowed.
+\end{theorem}
+
+\section{Extracting coordinates without assuming commutativity}
+The comparison observables have no prescribed joint spectral measure on $H$. We only need the scalar distribution of one observable at a time.
+
+\begin{lemma}\label{lem:packet}
+Suppose \eqref{eq:sum} holds with $K$ summands. Every finite subset of $\spectrum(A)$ admits a representation \eqref{eq:points} in $\R^K$. The same conclusion holds for bounded $A$ if $G_p(A)$ is a norm limit of sums with at most $K$ bounded summands of the indicated kind.
+\end{lemma}
+\begin{proof}
+Choose distinct spectral values $\lambda_1,\ldots,\lambda_n$. For $h>0$, let $u_i$ be a unit vector in the spectral subspace of $A$ for $[\lambda_i-h,\lambda_i+h]$. This subspace is nonzero since each open neighbourhood of a spectral value has nonzero spectral projection. At $\xi_{ij}=u_i\otimes\overline{u_j}$ the value of $G_p(A)$ lies between the minimum and the maximum of $|s-t|^p$ on the product of the two intervals. Hence the value converges to $|\lambda_i-\lambda_j|^p$ as $h\downarrow0$. The diagonal values are at most $(2h)^p$.
+
+In the approximation case take a comparison sum with norm error at most $h$ at this stage, padding it with zero observables if necessary. In the exact case keep the given $B_k$. Write $\mu_{ik}$ for the law of $B_k$ at $u_i$. The test vector is a product, so its value at $G_q(B_k)$ is exactly
+\[
+    I_{ijk}=\int_{\R^2}|s-t|^q\,d\mu_{ik}(s)\,d\mu_{jk}(t).
+\]
+The values are finite even in the unbounded case, by the finite target value and positivity. Also $\sum_k I_{iik}\to0$. Choose a real $a_{ik}$ such that
+\[
+        r_{ik}:=\int |s-a_{ik}|^q\,d\mu_{ik}(s)\leq 2I_{iik}.
+\]
+Indeed the average of the left side over the centre is $I_{iik}$. If that average vanishes, almost every centre has zero value.
+
+For $q\geq1$ the reverse triangle inequality in the product $L^q$ space gives
+\[
+ \big|I_{ijk}^{1/q}-|a_{ik}-a_{jk}|\big|\leq r_{ik}^{1/q}+r_{jk}^{1/q}.
+\]
+For $0<q<1$, subadditivity of $x^q$ on $[0,\infty)$ gives
+$|I_{ijk}-|a_{ik}-a_{jk}|^q|\leq r_{ik}+r_{jk}$. The cross values $I_{ijk}$ are bounded by their bounded sums. In either case replacing the $I_{ijk}$ by the $q$th powers of the distances between the centres changes their sum by a term tending to zero. Translate all centre vectors by $-(a_{1k})_{k=1}^K$. The estimates for the pairs $(i,1)$ bound all their coordinates. Passing to a subsequence in this finite-dimensional space gives vectors $v_i$ satisfying \eqref{eq:points} for every pair.
+\end{proof}
+
+\begin{lemma}\label{lem:infinite}
+An infinite subset of $\R$ with distances $|s-t|^{p/q}$ has no representation by the coordinate distance $\|v-w\|_q=(\sum_k|v_k-w_k|^q)^{1/q}$ in finite dimension. It already suffices that every finite subset have such a representation in the same dimension.
+\end{lemma}
+\begin{proof}
+Choose a countably infinite subset. For the first $n$ points choose coordinates and translate the first point to zero. Each coordinate of the $j$th point is bounded by its fixed distance to the first point. Diagonal extraction gives coordinates for the entire countable subset.
+
+For $q\geq1$ the target is a finite-dimensional normed space and the assertion is exactly the snowflake obstruction of Le Donne, Rajala and Walsberg \cite{ldrw}, applied with exponent $p/q\in(0,1)$. For $0<q<1$ we give a separate argument. Take an infinite subsequence along which the spectral values and all $K$ coordinates are monotone, using the monotone subsequence theorem a finite number of times. For three of its points in order, absolute coordinate increments $u,v$ are nonnegative and add without cancellation. Concavity gives the reverse triangle inequality on that orthant,
+\[
+               \|u+v\|_q\geq\|u\|_q+\|v\|_q .
+\]
+To check it, set $a=\|u\|_q,b=\|v\|_q$, normalize the two vectors by $a,b$, apply concavity of $x^q$ coordinatewise with weights $a/(a+b),b/(a+b)$, and sum. A zero vector is immediate. On the real line the corresponding two increments have positive lengths $s,t$, and $(s+t)^{p/q}<s^{p/q}+t^{p/q}$. This contradicts the displayed inequality.
+\end{proof}
+
+\section{What remains true for every spectrum}
+Many bounded oscillating observables can reproduce the unbounded position cost. The measure in the formula is infinite near frequency zero, but the differences of the observables there are small enough to give the exact scalar moment.
+
+\begin{proposition}\label{prop:int}
+For every self-adjoint $A$, including unbounded $A$, there is the identity of extended positive forms
+\begin{equation}\label{eq:int}
+  G_p(A)=\frac1{c_{p,q}}\int_0^\infty\!\int_0^{2\pi}
+  G_q\bigl(\cos(tA+\theta I)\bigr)\,\frac{d\theta}{2\pi}
+                   \frac{dt}{t^{1+p}} .
+\end{equation}
+The constant $c_{p,q}$ is positive and finite. All observables on the right have norm at most one.
+\end{proposition}
+\begin{proof}
+For real $x,y$ the phase average of $|\cos(tx+\theta)-\cos(ty+\theta)|^q$ is $2^q b_q|\sin(t(x-y)/2)|^q$, where $b_q$ is the average of $|\sin\theta|^q$. At $|x-y|=1$ the integral in $t$ is positive, finite at zero since $q>p$, and finite at infinity since $p>0$. Call its value $c_{p,q}$, including the factor $2^q b_q$. Substitution gives $c_{p,q}|x-y|^p$ at every pair, including equality at $x=y$. Integrate this scalar identity against the positive joint spectral measure at any vector $\xi$ and apply Tonelli's theorem. This proves \eqref{eq:int}, with both sides infinite on precisely the same vectors.
+\end{proof}
+
+For completeness, the same identity gives the finite-spectrum inclusion of \cite{anon,omega}. With $n\geq2$ spectral values, collect the coordinate differences to the $q$th power at the $m=\binom n2$ unordered pairs in a nonnegative vector $w(t,\theta)$. Where $\|w\|_1>0$, divide $w$ by its $1$-norm and weight the integrating measure by that norm. The new measure has finite total mass by the scalar identity. Its normalized barycentre lies in the convex hull of the normalized vectors: if it lies on a supporting hyperplane of the closed convex hull, the supporting linear functional attains its bound almost everywhere and one can restrict to that hyperplane. Induction in affine dimension reaches the relative interior, which belongs to the convex hull. Carathéodory's theorem on the simplex of dimension $m-1$ now supplies at most $m$ vectors. Absorb each positive coefficient into its cosine coordinate as a $1/q$ power. This proves \eqref{eq:points}. Conversely any such coordinates give \eqref{eq:sum} by taking $B_k=v_k(A)$ and reading off each joint spectral block.
+
+\begin{proof}[Proof of Theorems \ref{thm:main} and \ref{thm:approx}, except the quadratic count]
+The finite construction and Lemma~\ref{lem:packet} identify the least possible $K$. Lemmas \ref{lem:packet} and \ref{lem:infinite} exclude both exact finite sums for infinite spectrum and norm approximation at a fixed $K$. For the positive approximation result, uniformly round a bounded spectrum to a finite grid of mesh $h$, giving $A_h=f_h(A)$. On the bounded product of the spectral intervals, $|f_h(x)-f_h(y)|^p$ converges uniformly to $|x-y|^p$ by uniform continuity. The joint functional calculus gives norm convergence $G_p(A_h)\to G_p(A)$. Each $G_p(A_h)$ is a finite sum by the construction above.
+\end{proof}
+
+\section{Exactly how many quadratic costs?}
+When $q=2$, subtracting the row and column means of a distance matrix cancels the variances of the spectral packets. This gives a norm bound before the packets have concentrated.
+
+\begin{theorem}\label{thm:gram}
+Let $0<p<2$ and select $n\geq2$ distinct points $\lambda_i\in\spectrum(A)$. Write
+\[
+ D_{ij}=|\lambda_i-\lambda_j|^p,\qquad
+ J=I_n-\tfrac1n\one\one^\T,\qquad L=-\tfrac12 JDJ .
+\]
+The matrix $L$ has $n-1$ positive eigenvalues, written in decreasing order. For bounded $A$ and any sum $C$ of $K<n-1$ quadratic costs of bounded self-adjoint observables,
+\[
+                 \|G_p(A)-C\|\ \geq\ \frac2n\,\lambda_{K+1}(L).
+\]
+If the selected points exhaust the spectrum, exactly $n-1$ quadratic summands suffice and are necessary.
+\end{theorem}
+\begin{proof}
+For real $c\neq0$ with $\sum_i c_i=0$, the integral identity for $|x|^p$ obtained by integrating $1-\cos(tx)$ against $t^{-1-p}dt$ gives, with $d_p>0$,
+\[
+        -c^\T Dc=d_p\int_0^\infty
+          \Big|\sum_{j=1}^n c_j e^{it\lambda_j}\Big|^2\,\frac{dt}{t^{1+p}}>0.
+\]
+The integrability checks at zero and infinity use $p<2$ and $p>0$. The trigonometric polynomial cannot vanish identically: its first $n$ derivatives of orders $0,\ldots,n-1$ at zero give an invertible Vandermonde matrix. Hence $L$ is positive definite on $\one^\perp$ and vanishes on $\one$. Factoring $L=MM^\T$ gives $n$ centred points in $\R^{n-1}$. The identity $L_{ii}+L_{jj}-2L_{ij}=D_{ij}$ follows by expanding $JDJ$ and using $D_{ii}=0$. Conversely, any system of points with these squared distances has centred Gram matrix $L$, so its affine span has dimension $n-1$. Theorem~\ref{thm:main}'s assertion about the least count follows from Lemma~\ref{lem:packet} and spectral functional calculus.
+
+For the quantitative statement use the packets from Lemma~\ref{lem:packet}. Let $S_{ij}$ be their product-vector expectations of $C$. In the $i$th packet, write $m_i\in\R^K$ for the means of its $K$ comparison observables and $v_i$ for the sum of their variances. Independence on the product tensor gives
+\[
+                  S_{ij}=\|m_i-m_j\|_2^2+v_i+v_j .
+\]
+Thus $-\tfrac12 JSJ$ is a positive Gram matrix of rank at most $K$. With $\delta=\|G_p(A)-C\|$, each entry of $S-D$ has absolute value at most $\delta+o(1)$ as $h\downarrow0$. Its matrix operator norm is at most $n(\delta+o(1))$. The minimum principle, or a kernel vector in the span of the first $K+1$ eigenvectors of $L$, gives $\lambda_{K+1}(L)\leq \tfrac n2(\delta+o(1))$. Let $h$ tend to zero.
+\end{proof}
+
+For position restricted to $[-1,1]$, take $p=1$ and the three spectral values $-1,0,1$. The positive eigenvalues of $L$ are $1$ and $1/3$. A single bounded quadratic-cost observable therefore has norm error at least $2/9$, regardless of its commutators with position. On the full line the forms in \eqref{eq:int} still give the position cost exactly. Theorem~\ref{thm:main} excludes every finite family even if its members are unbounded.
+
+\paragraph{Acknowledgement.} Astra assisted with the mathematical derivations, literature searches and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}, especially Conjecture~9.
+\bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, November 2026, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}. See also the \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{release and open questions 3 and 4}.
+\bibitem{omega} trureturing, \emph{Monotonicity of finite-spectrum quantum transport cost cones}, especially Theorem~1.13, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/QuantumChannels/CostConeMonotonicity/Monotonicity.html}{online mathematical blueprint}.
+\bibitem{ldrw} E. Le Donne, T. Rajala and E. Walsberg, \emph{Isometric embeddings of snowflakes into finite-dimensional Banach spaces}, \href{https://arxiv.org/abs/1609.03377}{arXiv:1609.03377}.
+\end{thebibliography}
+\end{document}
