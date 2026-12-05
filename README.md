@@ -4,15 +4,15 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
 
 [Paper page and citation](https://ghoulrabbit.github.io/spectral-cost-rank/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
 
-## Does exponent monotonicity for quantum transport cost cones extend to position or other unbounded observables? How many higher-exponent observables are needed?
+## Does exponent monotonicity or nonnegativity of the centred quantum transport cost extend to position and other unbounded observables?
 
-A finite representation exists exactly for finite spectrum. In particular, position on the line has no such finite representation at any larger exponent. An exact positive integral still exists. At target exponent two, an n-point spectrum requires precisely n − 1 observables. These theorems address Open Questions 3 and 4 accompanying the finite-spectrum solution to Bunth, Pitrik, Titkos and Virosztek’s Conjecture 9.
+An exact finite sum at a larger exponent exists exactly for finite spectrum. Position has an integral representation and a finite-moment sign threshold at p = 2. With at least three spectral points and p > 2 there are negative pure-state examples with bounded spectral support. The previously known n − 1 quadratic count is Proposition 10.1 of the finite-spectrum work. This revision supplies quantitative fixed-count obstructions and addresses the unbounded-observable question accompanying Bunth, Pitrik, Titkos and Virosztek’s Conjecture 9.
 
-[Bunth, Pitrik, Titkos and Virosztek, Conjecture 9](https://arxiv.org/abs/2501.08066) · [Finite-spectrum theorem and open questions 3 and 4](https://www.evidencepress.org/releases/quantum-transport-cost-cones/) · [Le Donne, Rajala and Walsberg on isometric snowflake embeddings](https://arxiv.org/abs/1609.03377)
+[Bunth, Pitrik, Titkos and Virosztek, Conjecture 9](https://arxiv.org/abs/2501.08066) · [Finite-spectrum theorem, Proposition 10.1 and open questions](https://www.evidencepress.org/releases/quantum-transport-cost-cones/) · [Le Donne, Rajala and Walsberg on isometric snowflake embeddings](https://arxiv.org/abs/1609.03377) · [Wirth’s quadratic triangle inequality](https://arxiv.org/abs/2511.20450)
 
-## 量子最优输运代价锥的指数单调性对位置算子或一般无界可观测量成立吗？提高指数后最少需要多少个可观测量？
+## 位置算子和一般无界可观测量的量子输运代价能否有限升幂表示？有限矩量子态的中心化代价一定非负吗？
 
-用有限项精确表示的充要条件是原可观测量有有限谱，允许新可观测量无界、非对易也一样。位置算子的代价可由有界可观测量的正积分精确表示。目标指数为 2 时，n 个谱点恰好需要 n−1 项。有界无限谱时，限制项数会产生严格为正的算子范数误差。
+有限项精确表示的充要条件是原可观测量有有限谱。位置代价仍能由正积分精确表示。有至少三个谱点时，中心化代价对所有有限矩态非负的充要条件是 p≤2；超过阈值时有谱支撑有界的纯态反例。有界无限谱时，固定项数的近似误差严格为正。前作命题 10.1 已给出 n 个谱点恰需 n−1 个二次项的结论。
 
 **Subject areas** · Mathematical physics · Quantum optimal transport · Spectral theory · Snowflake embeddings · Euclidean distance matrices
 

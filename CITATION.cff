@@ -5,7 +5,7 @@ title: "Finite spectral representations of quantum transport costs"
 authors:
   - family-names: "Nie"
     given-names: "Zirun"
-version: "1.0"
+version: "1.1"
 date-released: "2026-12-06"
 url: "https://ghoulrabbit.github.io/spectral-cost-rank/"
 repository-code: "https://github.com/GhoulRabbit/spectral-cost-rank"

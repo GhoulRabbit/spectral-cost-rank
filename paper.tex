@@ -16,14 +16,14 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Finite spectral representations of quantum transport costs\par}
 \vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
 \end{center}
-\noindent\textbf{Abstract.} Let $0<p<q$. The order-$p$ cost of a self-adjoint observable is a finite sum of order-$q$ costs if and only if its spectrum is finite. The comparison observables may be unbounded and need not commute. We prove the necessity by testing the operator on products of approximate spectral vectors. The resulting scalar distributions concentrate around points which would embed the snowflaked spectrum into a finite-dimensional coordinate space. For bounded observables, finite sums are always norm dense at the given cost, but every fixed bound on the number of summands leaves a positive error for infinite spectrum. For $q=2$ an $n$-point spectrum requires exactly $n-1$ summands, and the eigenvalues of a finite distance matrix give quantitative norm obstructions. A positive integral representation remains valid for arbitrary self-adjoint observables, including position.
+\noindent\textbf{Abstract.} Let $0<p<q$. The order-$p$ cost of a self-adjoint observable is a finite sum of order-$q$ costs if and only if its spectrum is finite. The comparison observables may be unbounded and need not commute. Product tests on approximate spectral vectors would otherwise embed an infinite snowflake into finite dimension. For bounded observables, finite sums approximate the target in operator norm, but every fixed bound on their number leaves a positive error for infinite spectrum. At $q=2$ the eigenvalues of a finite distance matrix quantify this error. A positive integral representation holds even for position. On states of finite $p$th moment the centred cost of a single observable is nonnegative for every pair exactly when $p\leq2$ or the spectrum has at most two points. For finite sums of costs of orders at most two, the square root of the centred cost satisfies the triangle inequality.
 
 \smallskip\noindent\textit{Keywords.} Quantum optimal transport, self-adjoint observables, snowflake embeddings, spectral measures, Euclidean distance matrices.
 
 \section{A distinction between finite sums and integrals}
 The position observable on $L^2(\R)$ acts by multiplication by the independent variable. On two copies of the line its order-$p$ cost acts by multiplication by $|x-y|^p$. On a finite grid the same cost can be produced by a finite family of observables at any larger exponent. Can one family still do this on the whole line? Allowing unrelated observables makes the question less evidently classical. A comparison observable need not even have position eigenfunctions, and position itself has none in $L^2(\R)$.
 
-Bunth, Pitrik, Titkos and Virosztek introduced the exponent comparison for cones of quantum transport costs \cite[Conjecture~9]{bptv}. The finite-spectrum inclusion has affirmative proofs \cite{anon,omega}. The accompanying open questions in \cite{anon} ask for the smallest number of observables and for an extension to unbounded observables such as position. We treat the finite-sum aspect of the latter question and determine the exact count at target exponent two. The sign of the centred transport cost is a separate question.
+Bunth, Pitrik, Titkos and Virosztek introduced the exponent comparison for cones of quantum transport costs \cite[Conjecture~9]{bptv}. The finite-spectrum inclusion has affirmative proofs \cite{anon,omega}. For $n$ spectral values and target exponent two, Proposition~10.1 of \cite{anon} already gives the sharp count $n-1$. Its next example excludes a finite quadratic representation for a compact diagonal observable with eigenvalues $1/j$. The accompanying open questions ask for other exponents and for the extension of inclusion and sign results to unbounded observables. We characterize finite representability for every spectral type at every finite exponent increase, quantify the error from a fixed number of observables, and prove the sign classification under the natural finite-moment assumption.
 
 Let $H$ be a nonzero complex Hilbert space, $\overline H$ its conjugate, and $A$ self-adjoint on $H$. On $H\otimes\overline H$, let $G_r(A)$ be the nonnegative operator given by the joint functional calculus
 \[
@@ -111,7 +111,7 @@ The finite construction and Lemma~\ref{lem:packet} identify the least possible $
 \end{proof}
 
 \section{Exactly how many quadratic costs?}
-When $q=2$, subtracting the row and column means of a distance matrix cancels the variances of the spectral packets. This gives a norm bound before the packets have concentrated.
+When $q=2$, the exact finite-spectral count is Proposition~10.1 of \cite{anon}. We recall its centred Gram matrix and use its successive eigenvalues to bound the error when arbitrary spectral packets are tested. Subtracting the row and column means cancels the packet variances before they have concentrated.
 
 \begin{theorem}\label{thm:gram}
 Let $0<p<2$ and select $n\geq2$ distinct points $\lambda_i\in\spectrum(A)$. Write
@@ -142,11 +142,48 @@ Thus $-\tfrac12 JSJ$ is a positive Gram matrix of rank at most $K$. With $\delta
 
 For position restricted to $[-1,1]$, take $p=1$ and the three spectral values $-1,0,1$. The positive eigenvalues of $L$ are $1$ and $1/3$. A single bounded quadratic-cost observable therefore has norm error at least $2/9$, regardless of its commutators with position. On the full line the forms in \eqref{eq:int} still give the position cost exactly. Theorem~\ref{thm:main} excludes every finite family even if its members are unbounded.
 
+\section{Sign of the centred cost at finite moments}
+For this section let $H$ be separable and let $\rho,\sigma$ be density operators. A coupling is a density operator $\Pi$ on $H\otimes\overline H$ with marginals $\sigma$ and $\overline\rho$. For a nonnegative cost $C$, let $L_C(\rho,\sigma)$ be the infimum of its expected value over couplings. The product state is always a coupling. When the three terms are finite define
+\[
+ S_C(\rho,\sigma)=L_C(\rho,\sigma)
+             -\tfrac12 L_C(\rho,\rho)-\tfrac12 L_C(\sigma,\sigma).
+\]
+This is the centring of De Palma and Trevisan \cite{dpt,bptv}. The finite-spectrum sign dichotomy is Theorem~5.2 of \cite{anon}. Two facts require attention for general $A$: taking the infimum over couplings must respect truncation, and a spectral value used in a negative witness may have no eigenvector.
+
+\begin{theorem}\label{thm:sign}
+Fix $p>0$. The centred cost $S_{G_p(A)}$ is nonnegative for every pair of states having finite $p$th moment of $A$ if and only if $p\leq2$ or $\spectrum(A)$ has at most two points. When this condition fails there is a negative pair of pure states with bounded spectral support.
+
+More generally, let $C=\sum_{j=1}^m G_{p_j}(A_j)$ for arbitrary self-adjoint $A_j$ and $0<p_j\leq2$. On states $\rho$ with $\operatorname{tr}(|A_j|^{p_j}\rho)<\infty$ for every $j$, $S_C$ is nonnegative and $\sqrt{S_C}$ satisfies the triangle inequality.
+\end{theorem}
+\begin{proof}
+Let $\tau_M(x)=\max(-M,\min(M,x))$. For $\kappa_p=\max(1,2^{p-1})$, one has $|x-y|^p\leq\kappa_p(|x|^p+|y|^p)$. Clipping contracts distances and has no effect when both variables are inside $[-M,M]$. If at least one is outside, the larger of $|x|^p,|y|^p$ is one of the tail terms. Hence
+\begin{align*}
+ 0 &\leq |x-y|^p-|\tau_M(x)-\tau_M(y)|^p\\
+   &\leq 2\kappa_p\bigl(|x|^p\one_{\{|x|>M\}}
+                         +|y|^p\one_{\{|y|>M\}}\bigr).
+\end{align*}
+Take expectations under the joint measurement law in a coupling. Its two marginal laws are fixed by the states, so the bound tends to zero \emph{uniformly over all admissible couplings} for the pair. The same conclusion holds for self-couplings. Thus the three infima are finite and converge as $M\to\infty$. For finitely many costs sum the bounds, one pair of marginal laws at a time. Commutation among the $A_j$ is unnecessary.
+
+At fixed $M$, round each clipped observable to a finite grid. The costs converge in norm by uniform continuity on a bounded interval, and changing a bounded cost by norm $\epsilon$ changes each infimum by at most $\epsilon$. For $p_j\leq2$ every finite-grid cost is a finite sum of quadratic costs by \cite{anon,omega}, with $p_j=2$ immediate. The quadratic theory gives nonnegativity \cite{dpt} and the triangle inequality for the square root \cite[Cor.~2.14]{wirth}. Pass first to the grid limit and then to the clipping limit for the finitely many pairs of states in each inequality. This proves the positive and multiple-observable assertions. For a spectrum of at most two points and arbitrary $p$, the cost is a nonnegative multiple of the quadratic cost of a projection.
+
+For the converse choose three spectral points $\alpha<\beta<\gamma$, set $a=\beta-\alpha$, $b=\gamma-\beta$, and $r=b/(a+b)$. Choose unit spectral packets $u_\alpha,u_\beta,u_\gamma$ in disjoint intervals of radius $h$ about these points. Use the pure states of $u_\beta$ and $\sqrt r\,u_\alpha+\sqrt{1-r}\,u_\gamma$. The latter has spectral law equal to the mixture of the two packet laws because their spectral supports are disjoint. Pure marginals force a coupling to be their product (its support lies in the tensor product of the marginal supports). The centred cost therefore converges, as $h\downarrow0$, to the finite three-point expression from \cite[Thm.~5.2]{anon},
+\[
+    r a^p+(1-r)b^p-r(1-r)(a+b)^p
+    =\frac{ab}{a+b}\bigl(a^{p-1}+b^{p-1}-(a+b)^{p-1}\bigr).
+\]
+For $p>2$ this is negative. At a sufficiently small fixed $h$ the chosen pure states already have negative centred cost and bounded spectral support.
+\end{proof}
+
+For position the conclusion separates exact operator representation from the sign of the transport divergence. The continuous spectrum excludes finite representation at a higher exponent. On pairs of states with finite $p$th position moment the sign threshold is exactly $p=2$.
+
+\paragraph{Version 1.1.} This revision adds the finite-moment sign theorem and identifies the earlier sharp finite-spectral quadratic count and compact diagonal example in \cite{anon}.
 \paragraph{Acknowledgement.} Astra assisted with the mathematical derivations, literature searches and preparation of the manuscript.
 \begin{thebibliography}{9}
 \bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}, especially Conjecture~9.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, November 2026, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}. See also the \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{release and open questions 3 and 4}.
 \bibitem{omega} trureturing, \emph{Monotonicity of finite-spectrum quantum transport cost cones}, especially Theorem~1.13, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/QuantumChannels/CostConeMonotonicity/Monotonicity.html}{online mathematical blueprint}.
 \bibitem{ldrw} E. Le Donne, T. Rajala and E. Walsberg, \emph{Isometric embeddings of snowflakes into finite-dimensional Banach spaces}, \href{https://arxiv.org/abs/1609.03377}{arXiv:1609.03377}.
+\bibitem{dpt} G. De Palma and D. Trevisan, \emph{Quantum optimal transport with quantum channels}, \href{https://arxiv.org/abs/1911.00803}{arXiv:1911.00803}.
+\bibitem{wirth} M. Wirth, \emph{Triangle inequality for a quantum Wasserstein divergence}, \href{https://arxiv.org/abs/2511.20450}{arXiv:2511.20450}.
 \end{thebibliography}
 \end{document}
