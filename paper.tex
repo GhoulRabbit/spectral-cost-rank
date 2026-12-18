@@ -1,22 +1,31 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\spectrum}{\sigma}
 \newcommand{\T}{\mathsf T}\newcommand{\one}{\mathbf 1}
 \hypersetup{pdftitle={Finite spectral representations of quantum transport costs},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Finite spectral representations of quantum transport costs\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite spectral representations\\ of quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.1, 6 December 2026
 \end{center}
-\noindent\textbf{Abstract.} Let $0<p<q$. The order-$p$ cost of a self-adjoint observable is a finite sum of order-$q$ costs if and only if its spectrum is finite. The comparison observables may be unbounded and need not commute. Product tests on approximate spectral vectors would otherwise embed an infinite snowflake into finite dimension. For bounded observables, finite sums approximate the target in operator norm, but every fixed bound on their number leaves a positive error for infinite spectrum. At $q=2$ the eigenvalues of a finite distance matrix quantify this error. A positive integral representation holds even for position. On states of finite $p$th moment the centred cost of a single observable is nonnegative for every pair exactly when $p\leq2$ or the spectrum has at most two points. For finite sums of costs of orders at most two, the square root of the centred cost satisfies the triangle inequality.
+\noindent\textbf{Abstract.}
+Let $0<p<q$. The order-$p$ cost of a self-adjoint observable is a finite sum of order-$q$ costs if and only if its spectrum is finite. The comparison observables may be unbounded and need not commute. Product tests on approximate spectral vectors would otherwise embed an infinite snowflake into finite dimension. For bounded observables, finite sums approximate the target in operator norm, but every fixed bound on their number leaves a positive error for infinite spectrum. At $q=2$ the eigenvalues of a finite distance matrix quantify this error. A positive integral representation holds even for position. On states of finite $p$th moment the centred cost of a single observable is nonnegative for every pair exactly when $p\leq2$ or the spectrum has at most two points. For finite sums of costs of orders at most two, the square root of the centred cost satisfies the triangle inequality.
 
 \smallskip\noindent\textit{Keywords.} Quantum optimal transport, self-adjoint observables, snowflake embeddings, spectral measures, Euclidean distance matrices.
 
@@ -177,7 +186,8 @@ For $p>2$ this is negative. At a sufficiently small fixed $h$ the chosen pure st
 For position the conclusion separates exact operator representation from the sign of the transport divergence. The continuous spectrum excludes finite representation at a higher exponent. On pairs of states with finite $p$th position moment the sign threshold is exactly $p=2$.
 
 \paragraph{Version 1.1.} This revision adds the finite-moment sign theorem and identifies the earlier sharp finite-spectral quadratic count and compact diagonal example in \cite{anon}.
-\paragraph{Acknowledgement.} Astra assisted with the mathematical derivations, literature searches and preparation of the manuscript.
+\section*{Acknowledgment}
+Astra assisted with the mathematical derivations, literature searches and preparation of the manuscript.
 \begin{thebibliography}{9}
 \bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}, especially Conjecture~9.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, November 2026, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}. See also the \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{release and open questions 3 and 4}.
