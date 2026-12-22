@@ -29,7 +29,7 @@ Let $0<p<q$. The order-$p$ cost of a self-adjoint observable is a finite sum of 
 
 \smallskip\noindent\textit{Keywords.} Quantum optimal transport, self-adjoint observables, snowflake embeddings, spectral measures, Euclidean distance matrices.
 
-\section{A distinction between finite sums and integrals}
+\section{Finite sums and integral representations}
 The position observable on $L^2(\R)$ acts by multiplication by the independent variable. On two copies of the line its order-$p$ cost acts by multiplication by $|x-y|^p$. On a finite grid the same cost can be produced by a finite family of observables at any larger exponent. Can one family still do this on the whole line? Allowing unrelated observables makes the question less evidently classical. A comparison observable need not even have position eigenfunctions, and position itself has none in $L^2(\R)$.
 
 Bunth, Pitrik, Titkos and Virosztek introduced the exponent comparison for cones of quantum transport costs \cite[Conjecture~9]{bptv}. The finite-spectrum inclusion has affirmative proofs \cite{anon,omega}. For $n$ spectral values and target exponent two, Proposition~10.1 of \cite{anon} already gives the sharp count $n-1$. Its next example excludes a finite quadratic representation for a compact diagonal observable with eigenvalues $1/j$. The accompanying open questions ask for other exponents and for the extension of inclusion and sign results to unbounded observables. We characterize finite representability for every spectral type at every finite exponent increase, quantify the error from a fixed number of observables, and prove the sign classification under the natural finite-moment assumption.
@@ -57,7 +57,7 @@ The minimum is attained with bounded functions of $A$. For an $n$-point spectrum
 For bounded $A$, $G_p(A)$ is an operator-norm limit of finite sums of order-$q$ costs of bounded functions of $A$. If $\spectrum(A)$ is infinite, then for each fixed $K$ its distance to the sums of at most $K$ such costs is strictly positive, even when arbitrary bounded comparison observables are allowed.
 \end{theorem}
 
-\section{Extracting coordinates without assuming commutativity}
+\section{Coordinate extraction without commutativity}
 The comparison observables have no prescribed joint spectral measure on $H$. We only need the scalar distribution of one observable at a time.
 
 \begin{lemma}\label{lem:packet}
@@ -97,7 +97,7 @@ For $q\geq1$ the target is a finite-dimensional normed space and the assertion i
 To check it, set $a=\|u\|_q,b=\|v\|_q$, normalize the two vectors by $a,b$, apply concavity of $x^q$ coordinatewise with weights $a/(a+b),b/(a+b)$, and sum. A zero vector is immediate. On the real line the corresponding two increments have positive lengths $s,t$, and $(s+t)^{p/q}<s^{p/q}+t^{p/q}$. This contradicts the displayed inequality.
 \end{proof}
 
-\section{What remains true for every spectrum}
+\section{Integral representations for arbitrary spectra}
 Many bounded oscillating observables can reproduce the unbounded position cost. The measure in the formula is infinite near frequency zero, but the differences of the observables there are small enough to give the exact scalar moment.
 
 \begin{proposition}\label{prop:int}
@@ -119,7 +119,7 @@ For completeness, the same identity gives the finite-spectrum inclusion of \cite
 The finite construction and Lemma~\ref{lem:packet} identify the least possible $K$. Lemmas \ref{lem:packet} and \ref{lem:infinite} exclude both exact finite sums for infinite spectrum and norm approximation at a fixed $K$. For the positive approximation result, uniformly round a bounded spectrum to a finite grid of mesh $h$, giving $A_h=f_h(A)$. On the bounded product of the spectral intervals, $|f_h(x)-f_h(y)|^p$ converges uniformly to $|x-y|^p$ by uniform continuity. The joint functional calculus gives norm convergence $G_p(A_h)\to G_p(A)$. Each $G_p(A_h)$ is a finite sum by the construction above.
 \end{proof}
 
-\section{Exactly how many quadratic costs?}
+\section{The minimum number of quadratic costs}
 When $q=2$, the exact finite-spectral count is Proposition~10.1 of \cite{anon}. We recall its centred Gram matrix and use its successive eigenvalues to bound the error when arbitrary spectral packets are tested. Subtracting the row and column means cancels the packet variances before they have concentrated.
 
 \begin{theorem}\label{thm:gram}
@@ -185,9 +185,10 @@ For $p>2$ this is negative. At a sufficiently small fixed $h$ the chosen pure st
 
 For position the conclusion separates exact operator representation from the sign of the transport divergence. The continuous spectrum excludes finite representation at a higher exponent. On pairs of states with finite $p$th position moment the sign threshold is exactly $p=2$.
 
-\paragraph{Version 1.1.} This revision adds the finite-moment sign theorem and identifies the earlier sharp finite-spectral quadratic count and compact diagonal example in \cite{anon}.
+\paragraph{Changes in version 1.1.} This revision adds the finite-moment sign theorem and identifies the earlier sharp finite-spectral quadratic count and compact diagonal example in \cite{anon}.
 \section*{Acknowledgment}
-Astra assisted with the mathematical derivations, literature searches and preparation of the manuscript.
+Astra, an AI assistant from OpenAI, assisted with the mathematical derivations, literature searches and preparation of the manuscript.
+
 \begin{thebibliography}{9}
 \bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}, especially Conjecture~9.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, November 2026, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}. See also the \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{release and open questions 3 and 4}.
